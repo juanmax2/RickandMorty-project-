@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rick and Morty Explorer</title>
+    <script type="module" crossorigin src="./assets/index-BmJpN4fa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Deu8U_gR.css">
+  </head>
+  <body class="p-5 bg-emerald-50 xl:p-20">
+    <div class="flex mt-20">
+      <h1 class="mx-auto text-3xl xl:text-5xl mb-10">Rick and Morty Explorer</h1>
+    </div>
+
+    <section class="flex flex-col mt-10">
+
+      <aside class="flex flex-col md:flex-row md:gap-10 md:mb-5">
+        <div class="flex mb-6">
+          <input class="border-b-1 h-5" type="text" id="search" placeholder="Buscar personaje" >  
+          <button class="h-5 md:z-10" id="btnSearch"><img class="w-6"  src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%20width='30px'%20height='30px'%3e%3cpath%20d='M%2013%203%20C%207.4889971%203%203%207.4889971%203%2013%20C%203%2018.511003%207.4889971%2023%2013%2023%20C%2015.396508%2023%2017.597385%2022.148986%2019.322266%2020.736328%20L%2025.292969%2026.707031%20A%201.0001%201.0001%200%201%200%2026.707031%2025.292969%20L%2020.736328%2019.322266%20C%2022.148986%2017.597385%2023%2015.396508%2023%2013%20C%2023%207.4889971%2018.511003%203%2013%203%20z%20M%2013%205%20C%2017.430123%205%2021%208.5698774%2021%2013%20C%2021%2017.430123%2017.430123%2021%2013%2021%20C%208.5698774%2021%205%2017.430123%205%2013%20C%205%208.5698774%208.5698774%205%2013%205%20z'/%3e%3c/svg%3e" alt=""></button>
+        </div>
+
+        <div class="flex gap-5  md:ml-auto xl:ml-auto ">
+          <p id="showFilter" class=" underline underline-offset-3 mb-2 flex">
+            Filtros 
+            <div class="relative -left-4 top-1">
+              <img class="max-w-5 pb-2" src="data:image/png;base64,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" alt="">
+            </div>
+          </p>
+          <div id="filter" class="hidden">
+            <div class="flex flex-wrap gap-3 xl:grid xl:grid-cols-2">
+              <span>
+                Alive
+                <input type="checkbox" id="alive" name="alive">
+              </span>
+    
+              <span>
+                Dead
+                <input type="checkbox" id="dead" name="dead">
+              </span>
+    
+              <span>
+                Unknown
+                <input type="checkbox" id="unknown" name="unknown">
+              </span>
+              <span>
+                Alien
+                <input type="checkbox" id="alien" name="alien">
+              </span>
+              <span>
+                Animal
+                <input type="checkbox" id="animal" name="animal">
+              </span>
+              <span>
+                Cronenberg
+                <input type="checkbox" id="cronenberg" name="cronenberg">
+              </span>
+              <span>
+                Disease
+                <input type="checkbox" id="disease" name="disease">
+              </span>
+              <span>
+                Human
+                <input type="checkbox" id="human" name="human">
+              </span>
+              <span>
+                Humanoid
+                <input type="checkbox" id="humanoid" name="humanoid">
+              </span>
+              <span>
+                Mythological Creature
+                <input type="checkbox" id="mythological-creature" name="mythological-creature">
+              </span>
+              <span>
+                Poopybutthole
+                <input type="checkbox" id="poopybutthole" name="poopybutthole">
+              </span>
+              <span>
+                Robot
+                <input type="checkbox" id="Robot" name="Robot">
+              </span>
+              
+            </div>            
+          </div>
+
+
+          
+        </div>
+
+      </aside>
+      
+      <div class="flex flex-col xl:p-10">
+        <p class="mx-auto mt-7 md:mt-0 text-2xl mb-5 xl:text-4xl xl:mb-20">Personajes</p>
+        <ul id="list" class="p-2 flex flex-wrap gap-2 md:grid md:grid-cols-2 md:gap-7 xl:grid-cols-3">
+        </ul>
+        <p class="flex mt-5">
+          <button class="bg-blue-100 rounded-2xl py-3 px-6 mx-auto" id="loadMore">Cargar más</button>
+        </p>
+      </div>
+
+    </section>
+
+    <section class="mt-10">
+      <div class="flex flex-col xl:p-10">
+        <p class="mx-auto mt-7 md:mt-0 text-2xl">Episodios</p>
+        <ul id="listEpisodes" class="p-2 flex flex-wrap gap-2 md:grid md:grid-cols-2 md:gap-7 xl:grid-cols-3">
+        </ul>
+        <p class="flex mt-5">
+          <button class="bg-blue-100 rounded-2xl py-3 px-6 mx-auto" id="loadMoreEpisodes">Cargar más</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <div class="flex flex-col xl:p-10">
+        <p class="mx-auto mt-7 md:mt-0 text-2xl">Favoritos</p>
+        <ul id="favoriteList" class="p-2 flex flex-wrap gap-2 md:grid md:grid-cols-2 md:gap-7 xl:grid-cols-3">
+        </ul>
+        <p class="flex mt-5">
+
+        </p>
+      </div>
+    </section>
+    
+    
+
+  </body>
+</html>
